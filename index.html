@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Verificateur de Mot de Passe - Par Gordon</title>
+<style>
+body { font-family: Arial; background: #0f172a; color: white; text-align: center; padding: 40px; }
+.box { background: white; color: black; max-width: 500px; margin: auto; padding: 30px; border-radius: 20px; }
+input { width: 90%; padding: 15px; font-size: 20px; border-radius: 10px; border: 2px solid #333; margin: 15px 0; }
+button { background: #22c55e; color: white; padding: 15px 30px; font-size: 18px; border: none; border-radius: 10px; cursor: pointer; }
+#resultat { font-size: 22px; font-weight: bold; margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1>🔐 Verificateur de Mot de Passe</h1>
+<p>Par Gordon - Futur Hacker Gentil d'Alger</p>
+<div class="box">
+<p>Ecris un mot de passe pour tester s'il est fort :</p>
+<input type="text" id="mdp" placeholder="Ex: Gordon123 !">
+<br>
+<button onclick="verifier()">VERIFIER</button>
+<p id="resultat"></p>
+<p id="conseil"></p>
+</div>
+<script>
+function verifier() {
+  var mot = document.getElementById("mdp").value;
+  var score = 0;
+  if (mot.length >= 8) score++;
+  if (mot.length >= 12) score++;
+  if (/[A-Z]/.test(mot)) score++;
+  if (/[0-9]/.test(mot)) score++;
+  if (/[^A-Za-z0-9]/.test(mot)) score++;
+  var res = document.getElementById("resultat");
+  var cons = document.getElementById("conseil");
+  if (mot.length == 0) { res.innerHTML = "Ecris d'abord un mot de passe !"; res.style.color="black"; cons.innerHTML=""; }
+  else if (score <= 2) { res.innerHTML = "❌ FAIBLE - Danger !"; res.style.color="red"; cons.innerHTML = "Un mechant peut le trouver en 2 secondes ! Ajoute des chiffres, des majuscules et un symbole comme ! @ #"; }
+  else if (score == 3) { res.innerHTML = "🟠 MOYEN - Pas mal !"; res.style.color="orange"; cons.innerHTML = "C'est mieux, mais ajoute encore une majuscule ou un symbole pour etre super fort !"; }
+  else { res.innerHTML = "✅ SUPER FORT - Bravo !"; res.style.color="green"; cons.innerHTML = "Excellent ! Un mechant mettrait 100 ans a trouver celui-la !"; }
+}
+</script>
+</body>
+</html>
